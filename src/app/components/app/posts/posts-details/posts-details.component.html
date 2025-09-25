@@ -1,0 +1,18 @@
+<h2 *ngIf="mode === 'create'">Create Post</h2>
+<h2 *ngIf="mode === 'edit'">Edit Post</h2>
+<h2 *ngIf="mode === 'view'">View Post</h2>
+
+<form [formGroup]="postForm" (ngSubmit)="save()" *ngIf="postForm">
+  <label>Title:</label>
+  <input formControlName="title" />
+
+  <label>Body:</label>
+  <textarea formControlName="body"></textarea>
+
+  <button type="submit" *ngIf="mode !== 'view'">Save</button>
+  <a routerLink="/posts">⬅ Back</a>
+</form>
+
+<ng-template #loadingBlock>
+  <p>Loading post details...</p>
+</ng-template>

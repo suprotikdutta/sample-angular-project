@@ -1,0 +1,17 @@
+<h2>Posts</h2>
+<button [routerLink]="['create']">Create a new post</button>
+<ul>
+  <li *ngFor="let post of paginatedPosts">
+    <strong>{{ post.id }}. {{ post.title }}</strong>
+    <p>{{ post.body }}</p>
+    <button [routerLink]="[post.id,'view']">view</button>
+    <button [routerLink]="[post.id,'edit']">edit</button>
+    <button (click)="delete(post.id)">delete</button>
+  </li>
+</ul>
+
+<div class="pagination">
+  <button (click)="prevPage()" [disabled]="currentPage === 1">Prev</button>
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+</div>
